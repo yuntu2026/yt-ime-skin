@@ -1,0 +1,6 @@
+{
+  "name":"yt-ime-skin","description":"Windows Sogou skins, Microsoft text-input backgrounds and Android DIY keyboard backgrounds",
+  "version":"0.6.0","license":"MIT","private":true,
+  "engines":{"node":">=22.15"},
+  "dependencies":{"sharp":"0.35.6","jszip":"3.10.1","playwright-core":"1.62.1"}
+}
