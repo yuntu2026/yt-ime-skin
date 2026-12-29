@@ -1,0 +1,39 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>@@TITLE@@ · 皮肤选款</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1360px;padding:4vh 4vw;background:#f5f6fb;color:var(--ink);font:16px/1.6 'Microsoft YaHei',sans-serif}
+header,.controls,.group,.swatches,.top{display:flex;gap:10px;flex-wrap:wrap;align-items:center}header,.top{justify-content:space-between}h1{font-size:clamp(24px,3.5vw,42px);letter-spacing:.05em;margin:0}h2{margin:0;font-size:19px}p{font-size:14px;color:#58627a;margin:6px 0 16px}.controls{margin:1.3em 0 1.7em;gap:20px}.group{gap:4px;padding:4px;border-radius:13px;background:#e7ebf4}button{font:inherit;font-size:14px;color:inherit;padding:7px 16px;border:0;border-radius:10px;background:none;cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:#fff}button:hover{outline:1px solid var(--ink)}main{display:grid;grid-template-columns:1fr 1.1fr;gap:20px;align-items:start}section{background:#fff;border:1px solid #dbe2ef;border-radius:22px;padding:20px;box-shadow:0 6px 15px #22386706}img{width:100%;display:block;border-radius:12px}i{width:28px;height:28px;display:block;border-radius:50%;border:1px solid #29324a1f}.small{font-size:13px;letter-spacing:.09em;color:#526485}hr{border:none;border-top:1px solid #e9ebf3;margin:20px 0}.states{display:flex;align-items:center;gap:12px;margin-top:16px}.states img{width:37px;border-radius:0}.states button{margin-left:auto}a{color:var(--ink);font-size:14px}button:focus-visible{outline:3px solid #46a3f3} @media(max-width:940px){main{grid-template-columns:1fr}body{max-width:730px}section{padding:14px}.controls{gap:12px}button{padding:6px 10px}}
+</style>
+<header><div><div class="small">输入法皮肤　/　设计预览</div><h1>@@TITLE@@</h1></div><div class="swatches" id="palette"></div></header>
+<div class="controls"><div class="group" id="looks" aria-label="画风与材质"></div><div class="group" id="levels" aria-label="装饰档位"></div></div>
+<main><section><div class="top"><h2>搜狗拼音 · Windows</h2><div class="group" id="motion"></div></div><p>同窗、分窗与状态栏。右下依次为常态、悬停和按下。</p><img id="pc" alt="电脑皮肤模拟"><p id="mode"></p><a id="ssf" download>保存搜狗皮肤</a><hr><h2>微软拼音 · Windows 11</h2><p>文本输入主题背景，系统决定裁切。</p><img id="ms" alt="微软拼音背景"></section>
+<section><div class="top"><h2>百度输入法 · 安卓</h2><div class="group" id="layouts"></div></div><p id="note">键帽为设计模拟，完整效果需要兼容的百度 DIY 项目。</p><img id="mobile" alt="手机皮肤设计模拟"><div class="states"><span class="small">按下效果</span><img id="down" alt="字母键按下"><img id="fn" alt="功能键按下"><button id="next">下一款 →</button></div></section></main>
+<script>
+const data=@@DATA@@,el=s=>document.getElementById(s)
+const options=[...new Set(data.map(s=>s.art+' · '+s.material))]
+let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches
+let style=options[0],level='华丽',layout='九键'
+if(options.length===1)el('next').textContent='切换档位 →'
+function buttons(id,values,active,select){
+ const g=el(id);g.replaceChildren()
+ for(const v of values){const b=document.createElement('button');b.textContent=v;b.setAttribute('aria-pressed',String(v===active));b.onclick=()=>{select(v);show();el(id).querySelector('[aria-pressed=true]').focus({preventScroll:true})};g.append(b)}
+}
+function show(){
+ const d=data.find(s=>s.art+' · '+s.material===style&&s.level===level)
+ const active=playing&&d.mode
+ buttons('motion',d.mode?['静态','动态']:['静态'],active?'动态':'静态',v=>playing=v==='动态')
+ el('mode').textContent=active?d.mode+'，按时间播放。实际效果以搜狗客户端为准。':'静态效果，右侧角色随候选窗移动。'
+ el('ssf').textContent='下载搜狗'+(active?'动态':'静态')+'皮肤 .ssf'
+ el('ssf').href=d.tag+'/'+d.name+(active?'·动态':'')+'.ssf'
+ document.body.style.setProperty('--ink',d.palette[0])
+ buttons('looks',options,style,v=>style=v);buttons('levels',['简约','普通','华丽'],level,v=>level=v);buttons('layouts',['九键','全键','底图'],layout,v=>layout=v)
+ el('palette').replaceChildren(...d.palette.map(c=>{const i=document.createElement('i');i.title=c;i.style.background=c;return i}))
+ el('note').textContent=layout==='底图'?'单独导入此图只更换背景，键帽由手机输入法绘制。':'键帽为设计模拟，完整效果需要兼容的百度 DIY 项目。'
+ for(const [id,k] of Object.entries({pc:active?'电脑-动态预览':'电脑-设计模拟',ms:'微软拼音背景',mobile:layout==='底图'?'手机底图':layout+'-设计模拟',down:'按下态',fn:'功能键按下态'}))el(id).src=d.tag+'/'+k+'.png'
+ el('next').onclick=()=>{
+  if(options.length===1)level=({简约:'普通',普通:'华丽',华丽:'简约'})[level]
+  else style=options[(options.indexOf(style)+1)%options.length]
+  show()
+ }
+}
+show()
+</script></html>

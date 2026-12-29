@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@@name@@ · YT 输入法皮肤</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:@@ink@@;--red:@@red@@;--gold:@@gold@@;--paper:@@paper@@}
+body{margin:0;background:@@soft@@;color:var(--ink);font:15px/1.6 "Microsoft YaHei UI","PingFang SC",sans-serif}
+main{width:min(1050px,94%);margin:auto;padding:30px 0}
+header,nav,.foot,.line,.bar,.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:0 6px 22px;font-size:14px}
+.brand{font-weight:700;letter-spacing:1px}
+.brand svg{width:34px;height:34px}
+section{border-radius:28px;overflow:hidden;background:var(--paper);box-shadow:0 15px 44px #461b1610;border:1px solid #49241815}
+.hero{position:relative;overflow:hidden;padding:56px 6% 52px;background:linear-gradient(111deg,var(--paper) 15%,color-mix(in srgb,var(--gold) 18%,var(--paper)) 95%)}
+.hero:before,.hero:after{content:'';width:340px;height:340px;border-radius:50%;position:absolute;right:6%;top:28px;border:1px solid color-mix(in srgb,var(--gold) 65%,transparent);background:linear-gradient(140deg,#fff7,#fff0)}
+.hero:after{transform:scale(.94);background:transparent}
+.hero img{position:absolute;width:313px;right:7.5%;top:10px;z-index:2;filter:drop-shadow(0 9px 0 #92442c12)}
+.hero>svg{position:absolute;right:-10px;top:0;width:50%;height:100%;z-index:1}
+h1{font-family:STZhongsong,"Songti SC",SimSun,serif;font-weight:600;font-size:clamp(28px,4.4vw,52px);margin:12px 0;letter-spacing:2px;line-height:1.35}
+h2{font-size:20px;letter-spacing:1px;margin:0}
+small,.muted,footer{font-size:13px;color:var(--ink)}
+.eyebrow{color:var(--red);letter-spacing:3px;font:600 13px Georgia;letter-spacing:3px}
+.hero p{margin:0 0 26px;position:relative;z-index:2}
+button,a,input,summary{font:inherit;color:inherit}
+button,a,summary{cursor:pointer}
+a{text-decoration:none}
+.download{background:var(--red);color:var(--paper);font-size:14px;padding:11px 18px;display:inline-flex;gap:10px;align-items:center;border-radius:10px;box-shadow:0 3px 0 #32091112;position:relative;z-index:4}
+.download:hover{filter:brightness(.9)}
+.demo{padding:32px 6%;background:var(--paper)}
+nav{gap:4px;padding:4px;background:#f4eee8;border-radius:10px}
+button{font-size:14px;border:none;background:none;padding:6px 16px;white-space:nowrap;border-radius:7px;color:#695855}
+button[aria-pressed=true]{background:var(--paper);color:var(--red);box-shadow:0 2px 5px #41152214;font-weight:bold}
+.stage{margin:22px 0 16px;background-color:#f4f1ec;background-image:radial-gradient(#cbbeb460 .9px,transparent 1px);background-size:15px 15px;border:1px solid #42201311;border-radius:14px;overflow:auto;padding:25px 16px 32px;scrollbar-width:thin}
+#ime{border:solid transparent;border-width:87px 111px 12px 46px;border-image:url(data:image/png;base64,@@panel@@) 87 111 12 46 fill stretch;width:max-content;min-width:248px;margin:auto;position:relative;height:104px;filter:drop-shadow(0 7px 7px #572c2915)}
+#content{margin:-52px 7px 0 -12px;white-space:nowrap;font:16px/21px "Microsoft YaHei UI",sans-serif}
+#py{display:block;font:17px/21px "Segoe UI",sans-serif;letter-spacing:.3px;min-width:90px}
+#py:after{content:'';display:inline-block;vertical-align:-2px;width:1px;height:16px;background:var(--red);margin-left:2px}
+#words{display:flex;gap:13px;border-top:1px solid var(--gold);margin-top:4px;padding-top:5px}
+#words span:first-child{color:var(--red);font-weight:700}
+#words i{font:13px "Segoe UI",sans-serif;margin-right:4px}
+.line{justify-content:start;flex-wrap:wrap;color:var(--ink);font-size:14px}
+input{width:min(360px,100%);padding:9px 12px;border:1px solid #ded5cd;border-radius:8px;background:var(--paper);color:var(--ink)}
+input:focus{outline:2px solid var(--gold)}
+.foot{padding:19px 6%;font-size:14px;border-top:1px solid #482b2317;background:var(--soft)}
+.foot a{font-weight:bold;color:var(--red)}
+footer{margin:16px 6px}
+summary{font-weight:bold}
+details p{max-width:780px;margin:10px 0}
+details img{display:block;width:min(540px,100%);border-radius:8px}
+@media(max-width:850px){.hero img{width:260px;right:3%;top:auto;bottom:-6px}.hero:before,.hero:after{width:285px;height:285px;right:2%;top:45px}.hero{padding:42px 5%}.demo{padding:22px 4%}.foot{padding:16px 4%}}
+@media(max-width:650px){.hero img{width:135px;right:0;bottom:-2px}.hero:before,.hero:after{width:148px;height:148px;top:auto;bottom:-26px}.hero{padding:26px 5%}.hero p{font-size:12px;max-width:55%;margin-bottom:18px}.bar,.foot{align-items:start;flex-direction:column}button{padding:6px 11px}header small{display:none}.download{font-size:12px;padding:10px}.stage{padding-inline:4px}.hero>svg{opacity:.4}main{padding-top:16px}.line{gap:8px}.brand{font-size:13px}}
+@media(max-width:650px){.stage{padding:18px 6px}#ime{zoom:var(--scale,1)}}
+.hero>svg{display:none}.line2{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:20px}.line2 img{max-width:100%;height:auto}.line2 button,.line2 a{padding:7px 13px;border-radius:12px;border:1px solid var(--gold);color:var(--ink);background:var(--paper)}.line2 a{font-size:14px}.foot{flex-wrap:wrap}h1{max-width:60%;overflow-wrap:anywhere}#ime.anim{border-image-source:url(data:image/png;base64,@@dynamic@@)}.demo .stage{background-color:var(--soft)}
+@media(max-width:650px){h1{font-size:24px}.line2{gap:10px}.hero img{max-width:38%}}
+</style>
+<main>
+<header><div class="brand"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="@@red@@"/><path d="M7 10l6 9v7m0-7l6-9m1 1h10m-5 0v15" fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round"/></svg>输入法皮肤工坊</div><small>Windows　/　搜狗拼音</small></header>
+<section>
+<div class="hero">
+<svg viewBox="0 0 500 296" aria-hidden="true"><defs><g id="petal"><path d="M0 0Q-13 -8 -5 -15Q4 -22 8 -12Q11 -6 0 0" fill="@@red@@"/></g><g id="b"><use href="#petal"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/><circle r="4" fill="@@gold@@"/></g></defs>
+<g opacity=".78"><path d="M550 4L446 71L426 114L377 138M489 43L451 42L419 23M435 92L467 94" fill="none" stroke="@@ink@@" stroke-width="4"/><use href="#b" transform="translate(451 45) rotate(15) scale(1.25)"/><use href="#b" transform="translate(422 22) scale(.71)"/><use href="#b" transform="translate(428 108) rotate(70) scale(.85)"/><use href="#b" transform="translate(468 94) scale(.5)"/><use href="#b" transform="translate(96 196) scale(.63)"/><use href="#petal" transform="translate(92 119) rotate(-65) scale(.77)"/><use href="#petal" transform="translate(461 234) rotate(41) scale(.83)"/><use href="#petal" transform="translate(145 55) rotate(54) scale(.53)"/></g></svg>
+<img src="data:image/png;base64,@@cover@@" alt="主题插画">
+<div class="eyebrow">YT　/　IME SKIN</div>
+<h1>@@name@@</h1><p>@@style@@ · @@mode@@ · Windows</p>
+<a class="download" href="data:application/octet-stream;base64,@@ssf@@" download="@@name@@·动态.ssf"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v11m-5-5 5 5 5-5M3 15v3h14v-3"/></svg>保存动态版 .ssf</a>
+</div>
+<div class="demo">
+<div class="bar"><h2>试试候选框</h2><nav aria-label="切换示例"><button>短词</button><button>长句</button><button>九个候选词</button></nav></div>
+<div class="stage"><div id="ime"><div id="content"><span id="py"></span><div id="words"></div></div></div></div>
+<div class="line"><label for="edit">自定义首选词</label><input id="edit" maxlength="24" placeholder="输入一句话，看看框会变多宽"><small>离线模拟，不读取系统输入</small></div>
+<div class="line2"><button id="toggle" type="button" aria-pressed="false">播放同窗动画</button><a href="data:application/octet-stream;base64,@@staticSSF@@" download="@@name@@·静态.ssf">保存静态版</a></div>
+<div class="line2"><img width="182" src="data:image/png;base64,@@preview@@" alt="搜狗状态栏"><small>搜狗 · 中英、标点、菜单</small></div>
+<div class="line2"><img src="data:image/png;base64,@@pin@@" alt="分窗底图"><img src="data:image/png;base64,@@words@@" alt="候选底图"><small>分窗底图 · 在搜狗外观中开启分窗跟随。动效定时循环。</small></div>
+</div>
+<div class="foot"><span>完整成品包解压后运行「安装助手.cmd」，缺少搜狗时可跳过。</span><a href="data:image/png;base64,@@win@@" download="@@name@@-Win11.png">保存 Win11 背景图 ↓</a></div>
+</section>
+<footer><details open><summary>微软拼音怎么用？怎样恢复原来的皮肤？</summary>
+<p>Windows 11 新版微软拼音可在「设置 → 个性化 → 文本输入 → 自定义主题」中添加下方背景图。建议文字使用@@inkMode@@色，画面裁切和文字位置由系统决定，其他输入面板也可能一起变化。Win10 微软拼音请仅在本页预览。</p>
+<img src="data:image/png;base64,@@win@@" alt="Win11 文本输入主题背景图">
+<p>试装前记下原主题。搜狗可从皮肤列表选回原皮肤，Win11 从文本输入主题列表选回。页面仅模拟横排，实际效果以客户端为准。</p>
+</details></footer>
+</main>
+<script>
+const examples=[@@example@@,["jin'tian'ye'yao'kai'kai'xin'xin","今天也要开开心心","今天","金田","津田","今天也"],["hua","花","话","画","华","化","滑","划","哗","桦"]]
+function fit(){
+ const ime=document.querySelector('#ime')
+ ime.style.setProperty('--scale',1)
+ ime.style.setProperty('--scale',Math.min(1,Math.max(.62,(ime.parentElement.clientWidth-20)/ime.offsetWidth)))
+}
+window.addEventListener('resize',fit)
+const buttons=[...document.querySelectorAll('nav button')]
+let current=0
+const edit=document.querySelector('#edit')
+function draw(){
+ const [py,...words]=examples[current]
+ if(edit.value.trim())words[0]=edit.value.trim()
+ document.querySelector('#py').textContent=py
+ document.querySelector('#words').replaceChildren(...words.map((word,i)=>{
+  const span=document.createElement('span'), num=document.createElement('i')
+  num.textContent=i+1
+  span.append(num,word)
+  return span
+ }))
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===current))
+ fit()
+}
+buttons.forEach((b,i)=>b.onclick=()=>{current=i;edit.value='';draw()})
+document.querySelector('#toggle').onclick=function(){const active=document.querySelector('#ime').classList.toggle('anim');this.textContent=active?'切回静态':'播放同窗动画';this.setAttribute('aria-pressed',active)}
+edit.oninput=draw
+draw()
+</script>
+</html>
